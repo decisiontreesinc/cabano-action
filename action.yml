@@ -1,0 +1,69 @@
+name: Cabano iOS Preview
+description: Build and share a live, tappable iOS Simulator preview link on every pull request — no Mac or TestFlight required.
+author: Cabano
+branding:
+  icon: smartphone
+  color: purple
+
+inputs:
+  api-key:
+    description: Cabano API key (from https://cabano.app/console/api-keys). Defaults to the CABANO_API_KEY environment variable.
+    required: false
+  path:
+    description: Project folder (default "."), a compiled Simulator .app bundle, or a .zip of one.
+    required: false
+    default: "."
+  preview:
+    description: Existing Cabano preview ID (prv_...) to update in place. On pull requests, automatically reused from the PR's existing Cabano comment when omitted.
+    required: false
+  remote:
+    description: Force a remote cloud build on Cabano's Mac ("true" or "false"). Automatic on Linux/Windows runners when omitted.
+    required: false
+  scheme:
+    description: Xcode scheme to build (auto-detected when omitted).
+    required: false
+  workspace:
+    description: Path to .xcworkspace (auto-detected when omitted).
+    required: false
+  project:
+    description: Path to .xcodeproj (auto-detected when omitted).
+    required: false
+  configuration:
+    description: Build configuration ("Debug" or "Release"). Defaults to Release for React Native / Expo and Debug for native iOS.
+    required: false
+  name:
+    description: Display name shown on the preview page. Defaults to "PR #<number> — <branch>" on pull requests.
+    required: false
+  wait:
+    description: Wait until the cloud build and simulator are ready before finishing ("true" or "false").
+    required: false
+    default: "true"
+  comment:
+    description: Post or update a sticky PR comment with the live iPhone preview link ("true" or "false"). Requires pull-requests: write permission.
+    required: false
+    default: "true"
+  github-token:
+    description: GitHub token used to post or update the sticky pull request comment.
+    required: false
+    default: ${{ github.token }}
+  cabano-version:
+    description: Version of the cabano npm package to run via npx (e.g. "latest" or "0.1.4").
+    required: false
+    default: "latest"
+  api-url:
+    description: Custom Cabano API base URL (defaults to https://cabano.app).
+    required: false
+
+outputs:
+  preview-id:
+    description: Cabano preview ID (prv_...).
+  share-url:
+    description: Public live iPhone simulator URL (https://cabano.app/s/...).
+  status:
+    description: Final preview status (running, queued, sleeping, build_failed, failed).
+  open-comments:
+    description: Number of open reviewer comments on this preview.
+
+runs:
+  using: node20
+  main: src/index.js
