@@ -39,7 +39,7 @@ inputs:
     required: false
     default: "true"
   comment:
-    description: Post or update a sticky PR comment with the live iPhone preview link ("true" or "false"). Requires pull-requests: write permission.
+    description: 'Post or update a sticky PR comment with the live iPhone preview link ("true" or "false"). Requires pull-requests: write permission.'
     required: false
     default: "true"
   github-token:
