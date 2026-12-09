@@ -1,13 +1,20 @@
-# Cabano iOS Preview — GitHub Action
+# iOS Simulator PR Preview (Cabano)
 
-**Vercel Preview Links, but for iOS pull requests.**
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-iOS%20Simulator%20PR%20Preview-7c3aed?logo=github)](https://github.com/marketplace/actions/ios-simulator-pr-preview-cabano)
+[![Cabano Cloud Docs](https://img.shields.io/badge/Docs-cabano.app%2Fdocs%2Fcloud-111827)](https://cabano.app/docs/cloud)
+[![npm cabano](https://img.shields.io/npm/v/cabano?label=cabano%20CLI)](https://www.npmjs.com/package/cabano)
 
-Build your iOS app (SwiftUI, UIKit, React Native, or Expo) on every pull request and post a single, sticky PR comment with a live, tappable iPhone simulator link anyone on your team can open in a browser — no Mac, Xcode, or TestFlight required.
+**Vercel Preview Links, but for iOS pull requests — running on `ubuntu-latest`.**
+
+Build your iOS app (SwiftUI, UIKit, React Native, or managed Expo) on every pull request and post a single, sticky PR comment with a live, tappable iPhone simulator link anyone on your team can open in a browser — no Mac, Xcode, or TestFlight required.
 
 - **One permanent URL per PR:** Subsequent commits update the same live iPhone link in place and keep all pinned reviewer comments.
 - **Runs on cheap Linux runners (`ubuntu-latest`):** Compiles remotely on Cabano's Apple Silicon Mac (`--remote` is automatic when Xcode isn't installed), saving 10× on GitHub Actions macOS minutes.
+- **Pinned feedback for coding agents:** Reviewers click any spot on the live iPhone screen to leave comments; Claude Code, Cursor, Codex, and Gemini pull them with `cabano feedback` or MCP and ship fixes to the same PR link.
 - **Also supports local macOS builds & prebuilt `.app` uploads:** Already building on `macos-latest`? Pass the `.app` path or let the Action build locally with Xcode.
 - **Zero dependencies:** Native Node 20 action with no Docker cold start.
+
+> **Read the walkthrough:** [Live iPhone Previews on Every Pull Request (Without macOS CI Runners)](https://cabano.app/blog/ios-pr-previews-github-action/) · [Full CLI & MCP Docs](https://cabano.app/docs/cloud)
 
 ---
 
@@ -33,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: cabano-app/cabano-action@v1
+      - uses: decisiontreesinc/cabano-action@v1
         with:
           api-key: ${{ secrets.CABANO_API_KEY }}
 ```
@@ -56,7 +63,7 @@ jobs:
         run: >
           xcodebuild -scheme MyApp -sdk iphonesimulator
           -derivedDataPath build build CODE_SIGNING_ALLOWED=NO
-      - uses: cabano-app/cabano-action@v1
+      - uses: decisiontreesinc/cabano-action@v1
         with:
           api-key: ${{ secrets.CABANO_API_KEY }}
           path: build/Build/Products/Debug-iphonesimulator/MyApp.app
@@ -69,7 +76,7 @@ jobs:
 Works on `ubuntu-latest` out of the box — Cabano installs your JS dependencies, runs `expo prebuild --platform ios` for managed Expo projects, runs `pod install`, and compiles in `Release` mode so the JavaScript bundle is embedded:
 
 ```yaml
-- uses: cabano-app/cabano-action@v1
+- uses: decisiontreesinc/cabano-action@v1
   with:
     api-key: ${{ secrets.CABANO_API_KEY }}
     configuration: Release
@@ -108,8 +115,8 @@ Works on `ubuntu-latest` out of the box — Cabano installs your JS dependencies
 
 ## Publishing to GitHub Marketplace
 
-GitHub Marketplace requires `action.yml` at the root of its own public repository (e.g. `cabano-app/cabano-action`):
+GitHub Marketplace requires `action.yml` at the root of its own public repository (e.g. `decisiontreesinc/cabano-action`):
 
-1. Push the contents of `github-action/` to a public repository `cabano-app/cabano-action`.
+1. Push the contents of `github-action/` to a public repository `decisiontreesinc/cabano-action`.
 2. Verify tests pass: `npm test`.
 3. Draft a new GitHub Release tagged `v1.0.0` (and move the floating `v1` tag to it) and check **Publish this Action to the GitHub Marketplace**.
