@@ -1,5 +1,5 @@
 name: iOS Simulator PR Preview (Cabano)
-description: Live, tappable iOS Simulator preview link on every PR (SwiftUI, Expo, React Native) — runs on ubuntu-latest, no Mac or TestFlight.
+description: Live, tappable iOS Simulator preview link on every PR (SwiftUI, Expo, React Native) — runs on ubuntu-latest.
 author: Cabano
 branding:
   icon: smartphone
